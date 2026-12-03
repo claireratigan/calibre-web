@@ -332,8 +332,12 @@ class WebServer(object):
 
         log.info("webserver stop (restart=%s)", restart)
         self.shutdown_scheduler()
-        from cps.metadata_provider.goodreads import GoodreadsSession
-        GoodreadsSession().close()
+        try:
+            from cps.metadata_provider.goodreads import GoodreadsSession
+            GoodreadsSession().close()
+        except Exception as e:
+            # Shutdown must never fail because of an optional metadata provider.
+            log.debug("Goodreads session cleanup skipped: %s", e)
         self.restart = restart
         if self.wsgiserver:
             if _GEVENT:

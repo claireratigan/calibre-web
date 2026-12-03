@@ -26,6 +26,5 @@ python-magic-bin>=0.4.0,<0.5.0;sys_platform=='win32'
 flask-httpAuth>=4.4.0,<5.0.0
 cryptography>=50.0.0,<51.0.0
 certifi>=2026.10.18,<2026.11.30
-fake_headers>=1.0.2,<1.1.0
 cloudscraper>=1.2.71,<2.0.0
 playwright>=1.48.0,<2.0.0
