@@ -3,7 +3,6 @@ google-api-python-client>=2.73.00,<2.203.0
 gevent>20.6.0,<26.9.1
 greenlet>=0.4.17,<3.6.0
 httplib2>=0.9.2,<0.33.0
-oauth2client>=4.0.0,<4.1.4
 uritemplate>=3.0.0,<4.3.0
 pyasn1-modules>=0.0.8,<0.7.0
 pyasn1>=0.1.9,<0.7.0

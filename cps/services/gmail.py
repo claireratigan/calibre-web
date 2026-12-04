@@ -17,6 +17,16 @@
 #  along with this program. If not, see <http://www.gnu.org/licenses/>.
 
 import os.path
+import sys
+
+# googleapiclient._auth optionally imports oauth2client when it is installed.
+# That package (abandoned since 2018) imports OpenSSL.crypto, which raises
+# AttributeError -- not ImportError -- against cryptography >= 50, where
+# lib.GEN_EMAIL was removed. The failure escapes the ImportError guard in
+# cps/services/__init__.py and aborts startup. We authenticate with google-auth,
+# so block the legacy client up front and let googleapiclient fall back to it.
+sys.modules.setdefault('oauth2client', None)
+
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 from googleapiclient.discovery import build

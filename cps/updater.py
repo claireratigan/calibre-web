@@ -51,7 +51,11 @@ def is_sha1(sha1):
 class Updater(threading.Thread):
 
     def __init__(self):
-        threading.Thread.__init__(self)
+        # Daemon: a fatal error during startup must not be able to keep the
+        # interpreter alive. A paused non-daemon thread here previously held the
+        # container open after create_app() died, turning a startup crash into a
+        # silent permanent 502 with no restart.
+        threading.Thread.__init__(self, daemon=True)
         self.web_server = None
         self.config = None
         self.paused = False
